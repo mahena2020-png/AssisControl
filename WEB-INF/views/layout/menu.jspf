@@ -1,0 +1,259 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%-- Sidebar + topbar. Se incluye en toda pagina privada, justo despues de head.jspf.
+     Cada pagina debe definir antes <c:set var="activo" value="..."/> para marcar su opcion del menu.
+     Estructura: .app-shell > (.sidebar + .main-wrapper > (.topbar + <main>.contenido)).
+     .main-wrapper y el resto de <main> quedan abiertos aqui; los cierra scripts.jspf. --%>
+<div class="app-shell">
+    <div class="offcanvas-lg offcanvas-start sidebar" tabindex="-1" id="sidebar">
+        <div class="offcanvas-header d-lg-none px-3 pt-3">
+            <h5 class="offcanvas-title fw-bold text-dark">AssisControl</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#sidebar"></button>
+        </div>
+
+        <a class="sidebar-brand luxe-sidebar-brand" href="${ctx}/dashboard" title="AssisControl - IESTP A.A.C.D.">
+            <div class="luxe-brand-container">
+                <!-- Emblema institucional que también identifica la pantalla de acceso -->
+                <div class="luxe-badge-wrap">
+                    <div class="luxe-badge-icon">
+                        <img class="luxe-badge-logo" src="${ctx}/assets/images/users/LOGO1.png" alt="Logo IESTP">
+                    </div>
+                    <div class="luxe-badge-text">
+                        <span class="luxe-badge-title">ASSISCONTROL</span>
+                        <span class="luxe-badge-sub">IESTP A.A.C.D.</span>
+                    </div>
+                </div>
+
+                <!-- Bloque derecho: nombre del sistema -->
+                <div class="luxe-name-wrap">
+                    <span class="luxe-name-serif">AssisControl</span>
+                        <span class="luxe-name-sub">Ingreso y asistencia al instituto</span>
+                </div>
+            </div>
+        </a>
+
+        <div class="flex-grow-1 overflow-auto luxe-sidebar-scroll" data-simplebar>
+            <ul class="nav flex-column luxe-nav">
+                <c:set var="esAdminSistema" value="${sessionScope.usuario.nombreRol eq 'Administrador'}" />
+                <c:set var="esVigilante" value="${sessionScope.usuario.nombreRol eq 'Vigilante'}" />
+                <c:set var="esOperativo" value="${esAdminSistema or esVigilante}" />
+                <c:set var="esDocente" value="${sessionScope.usuario.nombreRol eq 'Docente'}" />
+
+                <c:if test="${esVigilante}"><li class="nav-section">CONTROL DE ACCESO · VIGILANCIA</li></c:if>
+
+                <!-- Panel y control de acceso: Administración y Vigilancia -->
+                <c:if test="${esOperativo}">
+                <li class="nav-item">
+                    <a class="nav-link ${activo == 'dashboard' ? 'active' : ''}" href="${ctx}/dashboard" title="Panel de control">
+                        <i class="fa-solid fa-table-columns"></i>
+                        <span>Panel de control</span>
+                    </a>
+                </li>
+                </c:if>
+
+                <!-- 2. Asistencias / Accesos -->
+                <c:if test="${esOperativo}">
+                <li class="nav-item">
+                    <a class="nav-link ${activo == 'asistencias' ? 'active' : ''}" href="${ctx}/accesos-detalle" title="Asistencias">
+                        <i class="fa-solid fa-clipboard-user"></i>
+                        <span>Asistencias</span>
+                    </a>
+                </li>
+                </c:if>
+
+                <!-- Padrón: solo Administración puede gestionarlo; el Vigilante valida con el lector de carné. -->
+                <c:if test="${esAdminSistema}">
+                <li class="nav-item">
+                    <a class="nav-link ${activo == 'estudiantes' ? 'active' : ''}" href="${ctx}/estudiantes" title="Estudiantes">
+                        <i class="fa-solid fa-user-graduate"></i>
+                        <span>Estudiantes</span>
+                    </a>
+                </li>
+                </c:if>
+
+                <!-- Registro de visitantes disponible para Vigilancia y Administración. -->
+                <c:if test="${esAdminSistema or esVigilante}">
+                <li class="nav-item">
+                    <a class="nav-link ${activo == 'personas' ? 'active' : ''}" href="${ctx}/personas" title="${esVigilante ? 'Visitantes' : 'Personas externas'}">
+                        <i class="fa-solid fa-users-rectangle"></i>
+                        <span>${esVigilante ? 'Visitantes' : 'Personas externas'}</span>
+                    </a>
+                </li>
+                </c:if>
+
+                <!-- Inventario administrativo -->
+                <c:if test="${esAdminSistema}">
+                <li class="nav-item">
+                    <a class="nav-link ${activo == 'equipos' ? 'active' : ''}" href="${ctx}/equipos" title="Equipos">
+                        <i class="fa-solid fa-laptop"></i>
+                        <span>Equipos</span>
+                    </a>
+                </li>
+                </c:if>
+
+                <!-- 6. Usuarios (solo administradores; AuthFilter también lo bloquea) -->
+                <c:if test="${esAdminSistema}">
+                <li class="nav-item">
+                    <a class="nav-link ${activo == 'usuarios' ? 'active' : ''}" href="${ctx}/usuarios" title="Usuarios">
+                        <i class="fa-solid fa-id-badge"></i>
+                        <span>Usuarios</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link ${activo == 'solicitudes-matricula' ? 'active' : ''}" href="${ctx}/solicitudes-matricula?accion=admin" title="Solicitudes de matrícula">
+                        <i class="fa-solid fa-file-circle-check"></i>
+                        <span>Solicitudes de matrícula</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link ${activo == 'solicitudes-docente' ? 'active' : ''}" href="${ctx}/solicitudes-docente?accion=admin" title="Solicitudes del personal docente">
+                        <i class="fa-solid fa-file-circle-check"></i>
+                        <span>Trámites docentes</span>
+                    </a>
+                </li>
+                </c:if>
+
+                <c:if test="${esDocente}">
+                <li class="nav-section">CONTROL LABORAL · SU ASISTENCIA</li>
+                <li class="nav-item">
+                    <a class="nav-link ${activo == 'docente' ? 'active' : ''}" href="${ctx}/docente" title="Mi asistencia">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <span>Mi asistencia</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link ${activo == 'mis-solicitudes' ? 'active' : ''}" href="${ctx}/solicitudes-docente" title="Trámites docentes">
+                        <i class="fa-solid fa-file-circle-check"></i>
+                        <span>Trámites docentes</span>
+                    </a>
+                </li>
+                </c:if>
+
+                <!-- 7. Perfil -->
+                <c:if test="${esDocente}"><li class="nav-section">CUENTA</li></c:if>
+                <li class="nav-item">
+                    <a class="nav-link ${activo == 'perfil' ? 'active' : ''}" href="${ctx}/perfil" title="Perfil">
+                        <i class="fa-regular fa-circle-user"></i>
+                        <span>Perfil</span>
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+
+        <div class="sidebar-footer border-0 px-3 py-3 mt-auto">
+            <form method="post" action="${ctx}/logout">
+                <input type="hidden" name="_csrf" value="${sessionScope.csrf}">
+                <button class="btn btn-sm w-100 d-flex align-items-center justify-content-center gap-2 rounded-3 text-muted border-0 bg-light" type="submit" title="Cerrar sesión">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Cerrar sesión</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="main-wrapper">
+        <nav class="navbar topbar border-bottom px-3">
+            <button class="btn btn-light d-lg-none me-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar">
+                <i class="fa-solid fa-bars fs-4"></i>
+            </button>
+
+            <button type="button" class="topbar-icon-btn d-none d-lg-inline-flex" id="btnSidebar" title="Contraer/expandir menú">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="d-flex align-items-center gap-1 ms-auto">
+                <button type="button" class="topbar-icon-btn d-none d-md-inline-flex" id="btnPantallaCompleta" title="Pantalla completa">
+                    <i class="fa-solid fa-expand"></i>
+                </button>
+
+                <a class="topbar-icon-btn" href="${ctx}/" data-no-ajax title="Página web institucional"
+                   aria-label="Abrir página web institucional en esta pestaña">
+                    <i class="fa-solid fa-globe"></i>
+                </a>
+
+                <button type="button" class="topbar-icon-btn" id="btnTema" title="Cambiar tema">
+                    <i class="fa-solid fa-moon"></i>
+                    <i class="fa-solid fa-sun"></i>
+                </button>
+
+                <div class="dropdown">
+                    <button class="topbar-icon-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" title="Notificaciones">
+                        <i class="fa-solid fa-bell"></i>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end notificaciones-menu">
+                        <div class="notificaciones-menu-header">Notificaciones</div>
+                        <div class="empty-state py-4">
+                            <i class="fa-solid fa-bell-slash"></i>
+                            <span class="empty-state-titulo">Sin novedades</span>
+                            <span class="empty-state-texto">No tienes notificaciones nuevas por ahora.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <button class="btn btn-light dropdown-toggle d-flex align-items-center" type="button" data-bs-toggle="dropdown">
+                        <i class="fa-solid fa-circle-user fs-3 me-2 text-secondary"></i>
+                        <span class="d-none d-sm-inline text-start lh-sm">
+                            <span class="d-block"><c:out value="${sessionScope.usuario.nombreCompleto}" /></span>
+                            <span class="d-block text-muted small"><c:out value="${sessionScope.usuario.nombreRol}" /></span>
+                        </span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="${ctx}/perfil"><i class="fa-solid fa-id-card me-2"></i>Mi perfil</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <form method="post" action="${ctx}/logout">
+                                <input type="hidden" name="_csrf" value="${sessionScope.csrf}">
+                                <button class="dropdown-item text-danger" type="submit">
+                                    <i class="fa-solid fa-right-from-bracket me-2"></i>Salir
+                                </button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <script>
+            (function () {
+                var btnTema = document.getElementById("btnTema");
+                if (btnTema) {
+                    btnTema.addEventListener("click", function () {
+                        var oscuro = document.body.classList.toggle("tema-oscuro");
+                        localStorage.setItem("tema", oscuro ? "oscuro" : "claro");
+                    });
+                }
+
+                var btnPantallaCompleta = document.getElementById("btnPantallaCompleta");
+                if (btnPantallaCompleta) {
+                    btnPantallaCompleta.addEventListener("click", function () {
+                        if (!document.fullscreenElement) {
+                            document.documentElement.requestFullscreen();
+                        } else {
+                            document.exitFullscreen();
+                        }
+                    });
+                }
+
+                var btnSidebar = document.getElementById("btnSidebar");
+                if (btnSidebar) {
+                    btnSidebar.addEventListener("click", function () {
+                        var colapsado = document.body.classList.toggle("sidebar-colapsado");
+                        localStorage.setItem("sidebarColapsado", colapsado ? "1" : "0");
+                        setTimeout(function () {
+                            window.dispatchEvent(new Event("resize"));
+                            if (window.jQuery && $.fn.dataTable) {
+                                $.fn.dataTable.tables({ visible: true, api: true })
+                                    .columns.adjust()
+                                    .responsive.recalc();
+                            }
+                        }, 250);
+                    });
+                }
+            })();
+        </script>
+
+        <main class="contenido">
+            <div class="page-content">
+
+
