@@ -1,0 +1,283 @@
+/* =============================================================================
+   Sidebar LuxeBeauty - Retail & POS Suite
+   Fondo blanco, diseño limpio, navegación con píldoras rosa pastel y tipografía fina.
+   ============================================================================= */
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: #ffffff !important;
+    border-right: 1px solid #f0f0f5 !important;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Encabezado del sidebar: Marca LuxeBeauty */
+.sidebar-brand.luxe-sidebar-brand {
+    display: flex;
+    align-items: center;
+    padding: 0.95rem 1rem;
+    height: auto;
+    min-height: 74px;
+    background-color: #ffffff !important;
+    text-decoration: none;
+    border-bottom: 1px solid #f0f0f5;
+    flex-shrink: 0;
+    transition: all var(--transition);
+}
+
+.luxe-brand-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 0.4rem;
+}
+
+.luxe-badge-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.luxe-badge-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.luxe-badge-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+}
+
+.luxe-badge-title {
+    font-size: 0.64rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #db5980;
+}
+
+.luxe-badge-sub {
+    font-size: 0.46rem;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    color: #92909e;
+}
+
+.luxe-name-wrap {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+    line-height: 1.1;
+}
+
+.luxe-name-serif {
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #632233;
+    letter-spacing: -0.2px;
+}
+
+.luxe-name-sub {
+    font-size: 0.54rem;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+    color: #43404c;
+}
+
+/* Lista de navegación */
+.luxe-nav {
+    padding: 0.75rem 0.35rem;
+    gap: 0.15rem;
+}
+
+.luxe-nav .nav-section {
+    list-style: none;
+    padding: .8rem .95rem .28rem;
+    margin: .4rem .65rem 0;
+    color: #93afbd;
+    font-size: .66rem;
+    line-height: 1.4;
+    font-weight: 750;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    white-space: normal;
+}
+
+.luxe-nav .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.95rem;
+    border-radius: 14px;
+    color: #383640;
+    padding: 0.74rem 1.15rem;
+    margin: 0.18rem 0.65rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.luxe-nav .nav-link i {
+    font-size: 1.15rem;
+    line-height: 1;
+    width: 1.45rem;
+    text-align: center;
+    flex-shrink: 0;
+    color: #383640;
+    transition: color 0.16s ease;
+}
+
+.luxe-nav .nav-link:hover {
+    background-color: #fdf2f4;
+    color: #9a3854;
+}
+
+.luxe-nav .nav-link:hover i {
+    color: #9a3854;
+}
+
+/* Estado activo: cápsula rosa suave con texto y logo en vino */
+.luxe-nav .nav-link.active {
+    background-color: #fde3e8 !important;
+    color: #9a3854 !important;
+    font-weight: 600 !important;
+}
+
+.luxe-nav .nav-link.active i {
+    color: #9a3854 !important;
+}
+
+/* Pie del sidebar */
+.sidebar-footer {
+    border-top: 1px solid #f0f0f5;
+    padding: 0.85rem 1rem;
+    flex-shrink: 0;
+}
+
+.sidebar-footer .btn {
+    width: 100%;
+    justify-content: flex-start;
+    gap: .6rem;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+@media (min-width: 992px) {
+    /* Bootstrap trae el sidebar (offcanvas-lg offcanvas-start) oculto por defecto:
+       "visibility: hidden" y "transform: translateX(-100%)" (fuera de pantalla), pensados
+       para que solo se muestre al abrirlo como panel movil (clase .show, boton hamburguesa).
+       Bootstrap normalmente resetea eso a escritorio DENTRO de ".navbar-expand-lg .offcanvas",
+       pero este sidebar no vive dentro de un .navbar-expand-lg, asi que ese reset nunca llega:
+       sin estas dos lineas el sidebar queda permanentemente invisible y fuera de pantalla. */
+    .sidebar.offcanvas-lg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        z-index: 1031;
+        border-right: 1px solid var(--border) !important;
+        transition: width var(--transition);
+        transform: none !important;
+        visibility: visible !important;
+    }
+
+    /* La columna principal deja el hueco exacto del ancho del sidebar. Van juntos: si cambia
+       uno, cambia el otro (ver tambien body.sidebar-colapsado .main-wrapper mas abajo). */
+    .main-wrapper {
+        margin-left: var(--sidebar-width);
+        transition: margin-left var(--transition);
+    }
+
+    /* Colapsado (boton en la topbar): el sidebar no desaparece, se queda como un riel angosto
+       con solo los iconos centrados (texto, secciones y marca ocultos mas abajo) y el contenido
+       ocupa el resto del ancho. */
+    body.sidebar-colapsado .sidebar.offcanvas-lg {
+        width: var(--sidebar-collapsed-width);
+    }
+
+    body.sidebar-colapsado .main-wrapper {
+        margin-left: var(--sidebar-collapsed-width);
+    }
+
+    body.sidebar-colapsado .luxe-sidebar-brand {
+        padding: 0.95rem 0;
+        justify-content: center;
+    }
+
+    body.sidebar-colapsado .luxe-brand-container {
+        justify-content: center;
+    }
+
+    body.sidebar-colapsado .luxe-badge-text,
+    body.sidebar-colapsado .luxe-name-wrap,
+    body.sidebar-colapsado .marca-texto,
+    body.sidebar-colapsado .sidebar-seccion,
+    body.sidebar-colapsado .luxe-nav .nav-link span,
+    body.sidebar-colapsado .sidebar .nav-link span,
+    body.sidebar-colapsado .sidebar-footer .btn span,
+    body.sidebar-colapsado .sidebar .submenu-caret {
+        display: none;
+    }
+
+    body.sidebar-colapsado .luxe-nav .nav-link,
+    body.sidebar-colapsado .sidebar .nav-link {
+        justify-content: center;
+        margin-left: .5rem;
+        margin-right: .5rem;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    body.sidebar-colapsado .sidebar-footer .btn {
+        justify-content: center;
+    }
+
+    /* Riel de iconos: un submenu de texto indentado en linea no tiene sentido ahi (todo lo
+       demas es solo icono, y no hay texto visible para pulsar la flecha). En vez de eso,
+       aparece como panel flotante junto al icono del padre, al pasar el mouse o al llegar con
+       teclado — Usuarios/Personas siguen siendo alcanzables con el sidebar colapsado.
+       "position: fixed" (no "absolute") a proposito: .sidebar tiene overflow:hidden y su nav
+       interno (data-simplebar) tiene overflow:auto para el scroll propio, asi que cualquier
+       posicionamiento relativo a un ancestro quedaria recortado por esos overflow. "fixed" se
+       ubica contra el viewport y los esquiva a todos; a cambio, el "top" hay que calcularlo por
+       JS segun la posicion real del icono (ver el <script> mas abajo, que agrega/quita
+       ".submenu-flotante-visible" y fija top/left) en vez de con CSS puro. */
+    body.sidebar-colapsado .sidebar .submenu-toggle + .collapse {
+        display: none !important;
+        position: fixed;
+        min-width: 190px;
+        background-color: #2b2f3a;
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-lg);
+        padding: .4rem;
+        z-index: 1050;
+    }
+
+    body.sidebar-colapsado .sidebar .submenu-toggle + .collapse.submenu-flotante-visible {
+        display: block !important;
+        height: auto !important;
+    }
+
+    /* El flotante es un menu normal (no un riel de iconos): el texto de sus enlaces tiene que
+       verse. Sin esto, la regla de arriba que oculta "span" dentro de cualquier .nav-link (para
+       el riel) tambien apagaba "Usuarios"/"Personas" aqui adentro, dejando solo el recorte de
+       color del item activo sin ninguna letra. Tambien se revierte el centrado/margen que esa
+       misma regla le pone a todo .nav-link colapsado. */
+    body.sidebar-colapsado .sidebar .submenu-toggle + .collapse .nav-link span {
+        display: inline !important;
+    }
+
+    body.sidebar-colapsado .sidebar .submenu-toggle + .collapse .nav-link {
+        justify-content: flex-start;
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    body.sidebar-colapsado .sidebar .submenu-toggle + .collapse .submenu {
+        padding-left: 0;
+    }
+}

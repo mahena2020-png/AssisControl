@@ -1,0 +1,56 @@
+/*
+   Punto de entrada del UI Kit. Importa, en orden, todas las capas del sistema visual.
+   Es el unico archivo propio que hay que enlazar desde el <head> (ver layout/head.jspf);
+   bootstrap.min.css, fontawesome y simplebar se siguen cargando aparte, antes que este.
+*/
+@import url("variables.css");
+@import url("fonts.css");
+@import url("reset.css");
+@import url("base.css");
+@import url("layout.css");
+@import url("sidebar.css");
+@import url("navbar.css");
+@import url("dashboard.css");
+@import url("buttons.css");
+@import url("cards.css");
+@import url("tables.css");
+@import url("datatables.css");
+@import url("forms.css");
+@import url("badges.css");
+@import url("alerts.css");
+@import url("modal.css");
+@import url("dropdown.css");
+@import url("pagination.css");
+@import url("utilities.css");
+@import url("responsive.css");
+
+@import url("modern.css");
+
+/* Estilos puntuales que no ameritan archivo propio */
+.pagina-login {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--background);
+}
+
+/* Barra de progreso de la navegación sin recarga (ver assets/js/navegacion-spa.js). El JS solo
+   agrega/quita "cargando-pagina"; el crecimiento y el desvanecido son 100% CSS (nada de ancho
+   manejado a mano), así no hay carrera de tiempos que la deje "cortada" a medio crecer. */
+.barra-carga {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background-color: var(--primary);
+    z-index: 2000;
+    opacity: 0;
+    transition: width .4s ease, opacity .2s ease;
+}
+
+body.cargando-pagina .barra-carga {
+    width: 85%;
+    opacity: 1;
+}

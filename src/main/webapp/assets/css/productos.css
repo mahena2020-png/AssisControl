@@ -1,0 +1,105 @@
+/* =============================================================================
+   MÓDULO DE PRODUCTOS E INVENTARIO - ESTILOS ESPECÍFICOS
+   Alineado con los tokens de diseño (variables.css) y compatibilidad con tema oscuro.
+   ============================================================================= */
+
+/* Badges e indicadores visuales de stock */
+.badge-stock {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.65rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 9999px;
+    letter-spacing: 0.02em;
+    line-height: 1;
+}
+
+.badge-stock::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.badge-stock--normal {
+    background-color: var(--success-soft);
+    color: var(--success);
+    border: 1px solid rgba(10, 179, 156, 0.25);
+}
+.badge-stock--normal::before {
+    background-color: var(--success);
+}
+
+.badge-stock--bajo {
+    background-color: var(--warning-soft);
+    color: #b9770e;
+    border: 1px solid rgba(247, 184, 75, 0.35);
+}
+body.tema-oscuro .badge-stock--bajo {
+    color: #f7b84b;
+}
+.badge-stock--bajo::before {
+    background-color: var(--warning);
+    box-shadow: 0 0 0 2px rgba(247, 184, 75, 0.3);
+}
+
+.badge-stock--agotado {
+    background-color: var(--danger-soft);
+    color: var(--danger);
+    border: 1px solid rgba(240, 101, 72, 0.25);
+}
+.badge-stock--agotado::before {
+    background-color: var(--danger);
+}
+
+/* Código del producto destacado en fuente monoespaciada */
+.producto-codigo {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--primary);
+    background-color: var(--primary-soft);
+    padding: 0.15rem 0.45rem;
+    border-radius: var(--radius-sm);
+    display: inline-block;
+}
+
+/* Tipografía de precios */
+.precio-moneda {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-right: 2px;
+}
+
+.precio-valor {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.precio-costo {
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+}
+
+/* Fila de producto con stock bajo o agotado */
+.fila-stock-bajo {
+    background-color: rgba(247, 184, 75, 0.04);
+}
+
+.fila-agotado {
+    background-color: rgba(240, 101, 72, 0.04);
+}
+
+/* Indicador de unidad de medida */
+.unidad-tag {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    background-color: var(--surface-hover);
+    border: 1px solid var(--border);
+    padding: 0.1rem 0.35rem;
+    border-radius: 3px;
+    font-weight: 500;
+}

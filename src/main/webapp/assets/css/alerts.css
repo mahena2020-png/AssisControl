@@ -1,0 +1,39 @@
+.alert {
+    border: none;
+    border-left: 4px solid transparent;
+    border-radius: var(--radius-md, 8px);
+    background-color: #f8fafc; /* Fondo neutro muy suave acorde al dashboard */
+    color: #1e293b;
+}
+
+.alert-success {
+    border-left-color: var(--success, #10b981);
+    background-color: #ecfdf5;
+    color: #065f46;
+}
+
+.alert-danger  {
+    border-left-color: var(--danger, #ef4444);
+    background-color: #fef2f2;
+    color: #991b1b;
+}
+
+.alert-warning {
+    border-left-color: var(--warning, #f59e0b);
+    background-color: #fffbeb;
+    color: #92400e;
+}
+
+.alert-info    {
+    border-left-color: var(--info, #3b82f6);
+    background-color: #eff6ff;
+    color: #1e40af;
+}
+
+/* Componente .toast nativo de Bootstrap, alineado con las tarjetas y paneles de la interfaz. */
+.toast {
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: var(--radius-md, 8px);
+    box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.1), 0 2px 4px -2px rgba(15, 23, 42, 0.1);
+    background-color: #ffffff;
+}
